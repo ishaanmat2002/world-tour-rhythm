@@ -1,0 +1,21 @@
+# World Tour Rhythm
+
+A browser rhythm game built and shipped as a single-page web app. Play six venues, hit notes in four lanes, answer music trivia between songs, then switch to Guitar Mode for full-song charts.
+
+## What it does
+- Tour mode: six 3D venues (Three.js/WebGL), four-lane rhythm gameplay, hold notes, combo scoring, spotlight hints, and trivia questions answered with the same controls.
+- Guitar Mode: full-song charts at three difficulties (Chill / Rockstar / Legend), practice speed, strum input on keyboard or touch.
+- Custom songs: upload any audio file and the game analyses it entirely in your browser (onset detection across frequency bands, BPM estimation, chart generation at three difficulties). No audio leaves the device.
+
+## Tech
+- Vanilla JavaScript, WebGL via Three.js, Web Audio API for playback and analysis.
+- Single self-contained `index.html` (fonts, audio and code inlined) so it can be hosted anywhere static with no build step. `custom-song.js` is the readable source of the custom-song analysis module.
+- Built-in tracks in this public version are original generated loops matched to each venue's tempo and key, so the game is playable without any licensed music.
+
+## Trade-offs
+- Inlining everything makes one large HTML file, but removes hosting, CORS and asset-loading failures, which mattered more for a link people open on phones.
+- Custom-song charting uses lightweight onset/BPM analysis instead of a server-side model: it runs instantly and privately on-device, at the cost of chart quality on complex mixes.
+- Mobile first: touch lanes, landscape prompts and reduced pixel ratio on coarse pointers, trading some visual fidelity for frame rate.
+
+## Run it
+Serve the folder with any static server, e.g. `python3 -m http.server`, and open `index.html`. Or open the file directly in a browser.
