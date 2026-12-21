@@ -9,11 +9,11 @@ A browser rhythm game built and shipped as a single-page web app. Play six venue
 
 ## Tech
 - Vanilla JavaScript, WebGL via Three.js, Web Audio API for playback and analysis.
-- Single self-contained `index.html` (fonts, audio and code inlined) so it can be hosted anywhere static with no build step. `custom-song.js` is the readable source of the custom-song analysis module.
+- Static site with no build step: `index.html` plus `assets/music-*.js` (embedded generated loops, split out for GitHub upload limits). `custom-song.js` is the readable source of the custom-song analysis module.
 - Built-in tracks in this public version are original generated loops matched to each venue's tempo and key, so the game is playable without any licensed music.
 
 ## Trade-offs
-- Inlining everything makes one large HTML file, but removes hosting, CORS and asset-loading failures, which mattered more for a link people open on phones.
+- Originally shipped as one inlined HTML file to remove hosting/CORS failures on phones; this public repo splits the music data into asset scripts.
 - Custom-song charting uses lightweight onset/BPM analysis instead of a server-side model: it runs instantly and privately on-device, at the cost of chart quality on complex mixes.
 - Mobile first: touch lanes, landscape prompts and reduced pixel ratio on coarse pointers, trading some visual fidelity for frame rate.
 
